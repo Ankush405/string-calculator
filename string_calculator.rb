@@ -5,6 +5,10 @@ class StringCalculator
     delimiter = ','
     numbers = numbers.strip.split(',')
 
-    return numbers.first.to_i if numbers.size == 1
+    if numbers.size == 1
+      return numbers.first.to_i
+    end
+
+    numbers = numbers.map(&:to_i).sum
   end
 end

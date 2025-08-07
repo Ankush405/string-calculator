@@ -33,5 +33,9 @@ RSpec.describe StringCalculator do
     it 'ignores numbers greater than 1000' do
       expect(StringCalculator.add('1001,2')).to eq(2)
     end
+
+    it 'handles multiple custom delimiters' do
+      expect(StringCalculator.add("//[*][%]\n1*2%3")).to eq(6)
+    end
   end
 end

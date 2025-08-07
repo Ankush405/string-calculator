@@ -14,6 +14,6 @@ class StringCalculator
     negatives = num_array.select { |num| num < 0 }
     raise "Negative numbers not allowed: #{negatives.join(', ')}" unless negatives.empty?
 
-    num_array.map(&:to_i).sum
+    num_array.reject { |num| num > 1000 }.sum
   end
 end

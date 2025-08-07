@@ -3,12 +3,9 @@ class StringCalculator
     return 0 if numbers.empty?
 
     delimiter = ','
-    numbers = numbers.strip.split(',')
+    numbers = numbers.gsub("\n", delimiter)
+    numbers = numbers.split(delimiter).map(&:to_i)
 
-    if numbers.size == 1
-      return numbers.first.to_i
-    end
-
-    numbers = numbers.map(&:to_i).sum
+    numbers.map(&:to_i).sum
   end
 end
